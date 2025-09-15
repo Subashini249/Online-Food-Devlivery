@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Categories</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="script.js"></script>
+</head>
+<body>
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: white;
+}
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ff3f6c;
+  padding: 16px 32px;
+  position: relative;
+}
+.navbar .logo{
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+.nav-links{
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links a{
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+}
+.btn{
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+  background-color: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.menu-icon{
+  display: none;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+}
+#menu-toggle{
+  display: none;
+}
+@media (max-width: 768px){
+  .menu-icon{
+    display: block;
+  }
+  .nav-links{
+    display: none;
+    flex-direction: column;
+    background-color: #ff3f6c;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    padding: 16px;
+    border-radius: 10px;
+    z-index: 1000;
+  }
+  #menu-toggle:checked + .menu-icon + .nav-links{
+    display: flex;
+  }
+  .nav-links li{
+    margin-bottom: 8px;
+  }
+  .btn{
+    width: 100%;
+    text-align: center;
+  }
+}
+.categories{
+  padding: 40px;
+}
+.categories h2{
+  text-align: center;
+  margin-bottom: 32px;
+}
+.category-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+.category-card{
+  background: white;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 0 10px gray;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.category-card:hover{
+  transform: scale(1.03);
+}
+.category-card img{
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.category-card a{
+  color: white;
+  text-decoration: none;
+  display: block;
+}
+.category-card h3{
+  padding: 16px;
+  background-color: #ff3f6c;
+  color: white;
+}
+.category-card a:hover h3 {
+  color: black;
+}
+footer{
+  text-align: center;
+  padding: 12px;
+  background: black;
+  color: white;
+  top: 55px;
+  position: relative;
+}
+footer a{
+  color: white;
+}
+</style>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">Foodie</div>
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-icon">&#9776;</label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#restaurants">Restaurants</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="btn login" style="background-color: black;"><a href="login.html">Login</a></button></li>
+        <li><button class="btn signup" style="background-color: black;"><a href="signup.html">Signup</a></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="categories" id="categories">
+    <h2>Explore Food Categories</h2>
+    <div class="category-grid">
+      <div class="category-card">
+        <a href="breakfast.html">
+        <img src="image/dosa.jpg" alt="Breakfast">
+        <h3>Breakfast</h3></a>
+      </div>
+      <div class="category-card">
+        <a href="lunch.html">
+        <img src="image/lunch.avif" alt="Lunch">
+        <h3>Lunch</h3></a>
+      </div>
+      <div class="category-card">
+        <a href="dinner.html">
+        <img src="image/breakfast1.jpg" alt="Dinner">
+        <h3>Dinner</h3></a>
+      </div>
+      <div class="category-card">
+        <a href="desserts.html">
+        <img src="image/desserts1.jpg" alt="Dessert">
+        <h3>Desserts</h3></a>
+      </div>
+      <div class="category-card">
+        <a href="snacks.html">
+        <img src="image/snacks.jpg" alt="Snacks">
+        <h3>Snacks</h3></a>
+      </div>
+      <div class="category-card">
+        <a href="beverages.html">
+        <img src="image/Beverages.jpg" alt="Drinks">
+        <h3>Beverages</h3></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Foodie. All rights reserved.</p>
+    <p>Social links</p>
+    <a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-youtube-play" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
+  </footer>
+</body>
+</html>

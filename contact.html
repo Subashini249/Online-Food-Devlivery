@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="script.js"></script>
+</head>
+<body>
+<style>
+*{
+  margin: 0;
+  padding: 0;
+}
+body{
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: white;
+}
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ff3f6c;
+  padding: 30px 32px;
+  position: relative;
+}
+.navbar .logo{
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+.nav-links{
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links a{
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+}
+.btn{
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+  background-color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.menu-icon{
+  display: none;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+}
+#menu-toggle{
+  display: none;
+}
+@media (max-width: 768px){
+  .menu-icon{
+    display: block;
+  }
+  .nav-links{
+    display: none;
+    flex-direction: column;
+    background-color: #f83a66;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    padding: 16px;
+    border-radius: 10px;
+    z-index: 1000;
+  }
+  #menu-toggle:checked + .menu-icon + .nav-links{
+    display: flex;
+  }
+  .nav-links li{
+    margin-bottom: 8px;
+  }
+  .btn{
+    width: 100%;
+    text-align: center;
+  }
+}
+.container{
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url(image/foodie\ logo.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 10px;
+}
+.form{
+  width: 100%;
+  max-width: 500px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  background: rgba(255, 255, 255, 0.3);
+}
+.table{
+  width: 100%;
+  height: 400px;
+  position: relative;
+  top: 50px;
+  left: 33%;
+}
+#kodambakkam, #Annanagar, #Mambalam, #Guindy{
+    display: none;
+}
+.submit-btn{
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: lightseagreen;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-wrapper{
+  text-align: center;
+}
+footer{
+  text-align: center;
+  padding: 12px;
+  background: black;
+  color: white;
+}
+footer a{
+  color: white;
+}
+</style>
+
+    <header>
+    <nav class="navbar">
+      <div class="logo">Contact form</div>
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-icon">&#9776;</label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#restaurants">Restaurants</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html" class="btn login" style="background-color: black;">Login</a></li>
+        <li><a href="signup.html" class="btn signup" style="background-color: black;">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<section class="contact" id="contact">
+    <div class="container">
+      <div class="form">
+        <form action="">
+          <table>
+            <tr>
+              <td>Name</td>
+              <td><input type="text" name="" id=""></td>
+            </tr>
+            <tr>
+              <td>Mobile number</td>
+              <td><input type="integer" name="" id=""></td>
+            </tr>
+            <tr>
+              <td>E-mail id</td>
+              <td><input type="email" name="" id=""></td>
+            </tr>
+            <tr>
+              <td>Location</td>
+              <td>
+                <select name="" id="Location" onchange="toggleFields()">
+                  <option value="">Select</option>
+                  <option value="Kodambakkam">Kodambakkam</option>
+                  <option value="Annanagar">Annanagar</option>
+                  <option value="Mambalam">Mambalam</option>
+                  <option value="Guindy">Guindy</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>Restaurants</td>
+              <td>
+                <select name="" id="Kodambakkam" id="">
+                  <option value="">Select</option>
+                  <option value="The Spice Route">The Spice Route</option>
+                  <option value="Curry Palace">Curry Palace</option>
+                  <option value="Fast Food">Fast Food</option>
+                </select>
+                <select name="" id="Annanagar">
+                  <option value="">Select</option>
+                  <option value="Spice Route Biryani">Spice Route Biryani</option>
+                  <option value="Pizza Hut">Pizza Hut</option>
+                  <option value="Curry Corner">Curry Corner</option>
+                </select>
+                <select name="" id="Mambalam">
+                  <option value="">Select</option>
+                  <option value="Coffee Grounds">Coffee Grounds</option>
+                  <option value="The Juice Junction">The Juice Junction</option>
+                  <option value="The Spice Route">The Spice Route</option>
+                  <option value="Curry Palace">Curry Palace</option>
+                  <option value="Fast Food">Fast Food</option>
+                </select>
+                <select name="" id="Guindy">
+                  <option value="">Select</option>
+                  <option value="The Falooda House">The Falooda House</option>
+                  <option value="Chai Tapri">Chai Tapri</option>
+                  <option value="Fast Food">Fast Food</option>
+                </select>
+              </td>
+            </tr>
+          </table>
+          <div class="btn-wrapper">
+            <button type="submit" class="submit-btn">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+</section>
+
+  <script>
+    function toggleFields(){
+      const Location = document.getElementById("Location").value;
+      const Kodambakkam = document.getElementById("Kodambakkam");
+      const Annanagar = document.getElementById("Annanagar");
+      const Mambalam = document.getElementById("Mambalam");
+      const Guindy = document.getElementById("Guindy");
+
+      if(Location === 'Kodambakkam'){
+        Kodambakkam.style.display = 'block';
+        Annanagar.style.display = 'none';
+        Mambalam.style.display = 'none';
+        Guindy.style.display = 'none';
+      } else if(Location === 'Annanagar'){
+        Kodambakkam.style.display = 'none';
+        Annanagar.style.display = 'block';
+        Mambalam.style.display = 'none';
+        Guindy.style.display = 'none';
+      } else if(Location === 'Mambalam'){
+        Kodambakkam.style.display = 'none';
+        Annanagar.style.display = 'none';
+        Mambalam.style.display = 'block';
+        Guindy.style.display = 'none';
+      } else if(Location === 'Guindy'){
+        Kodambakkam.style.display = 'none';
+        Annanagar.style.display = 'none';
+        Mambalam.style.display = 'none';
+        Guindy.style.display = 'block';
+      } else{
+        Kodambakkam.style.display = 'none';
+        Annanagar.style.display = 'none';
+        Mambalam.style.display = 'none';
+        Guindy.style.display = 'none';
+      }
+    }
+  </script>
+
+  <footer>
+    <p>&copy; 2025 Foodie. All rights reserved.</p>
+    <p>Social links</p>
+    <a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-youtube-play" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+    <a href="#"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
+  </footer>
+</body>
+</html>

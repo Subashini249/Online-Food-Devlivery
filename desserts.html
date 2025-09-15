@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desserts</title>
+    <script src="script.js"></script>
+</head>
+<body>
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: white;
+}
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ff3f6c;
+  padding: 16px 32px;
+  position: relative;
+}
+.navbar .logo{
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+.nav-links{
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-links a{
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+}
+.btn{
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+  background-color: gray;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.menu-icon{
+  display: none;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+}
+#menu-toggle{
+  display: none;
+}
+@media (max-width: 768px){
+  .menu-icon{
+    display: block;
+  }
+  .nav-links{
+    display: none;
+    flex-direction: column;
+    background-color: #f83a66;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 200px;
+    padding: 16px;
+    border-radius: 10px;
+    z-index: 1000;
+  }
+  #menu-toggle:checked + .menu-icon + .nav-links{
+    display: flex;
+  }
+  .nav-links li{
+    margin-bottom: 8px;
+  }
+  .btn{
+    width: 100%;
+    text-align: center;
+  }
+}
+.desserts{
+  padding: 40px 20px;
+}
+.desserts h2{
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: black;
+}
+.card-container{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.card{
+  width: 280px;
+  border: 1px solid whitesmoke;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px gray;
+  background-color: white;
+  transition: transform 0.3s ease;
+}
+.card:hover{
+  transform: translateY(-5px);
+}
+.card img{
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+.card-content{
+  padding: 16px;
+}
+.card-content h3{
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #333;
+}
+.card-content p{
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 6px;
+}
+.category-btn{
+  position:fixed;
+  bottom:20px;
+  border:none;
+  border-radius:50%;
+  padding:12px 15px;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  left:20px;
+  background:#007bff;
+}
+.scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: orange;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  text-align: center;
+}
+.quantity{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.quantity button{
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  background: #ff3f6c;
+  color: white;
+  cursor: pointer;
+}
+.add-cart{
+  background: orange;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  justify-content: center;
+}
+#popup{
+  display: none;
+  position: fixed;
+  bottom: 50px;
+  right: 50%;
+  transform: translateX(50%);
+  background: #4CAF50;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  z-index: 2000;
+}
+</style>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Foodie</div>
+        <input type="checkbox" id="menu-toggle" />
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#restaurants">Restaurants</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><button class="btn login" style="background-color: black;"><a href="login.html">Login</a></button></li>
+            <li><button class="btn signup" style="background-color: black;"><a href="signup.html">Signup</a></button></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="desserts">
+    <h2>Desserts</h2>
+    <div class="card-container">
+      <div class="card">
+        <img src="image/black forest cake.jpg" alt="cake">
+        <div class="card-content">
+          <h3>Black forest Cake</h3>
+          <p>₹140 | ⭐3.9 | 45-50 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Black forest Cake')">Add to Cart</button>
+        </div>
+      </div>     
+      <div class="card">
+        <img src="image/Gulab Jamun.jpg" alt="Gulab Jamun">
+        <div class="card-content">
+          <h3>Gulab Jamun</h3>
+          <p>₹120 | ⭐4.0 | 45 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Gulab Jamun')">Add to Cart</button>
+        </div>
+      </div>     
+      <div class="card">
+        <img src="image/Rasgulla.jpg" alt="Rasgulla">
+        <div class="card-content">
+          <h3>Rasgulla</h3>
+          <p>₹80 | ⭐4.7 | 25 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Rasgulla')">Add to Cart</button>
+        </div>
+      </div>      
+      <div class="card">
+        <img src="image/Rose flavour Rasgulla.jpg" alt="Rose flavour Rasgulla">
+        <div class="card-content">
+          <h3>Rose flavour Rasgulla</h3>
+          <p>₹90 | ⭐4.5 | 30 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Rose flavour Rasgulla')">Add to Cart</button>
+        </div>
+      </div>     
+      <div class="card">
+        <img src="image/Kheer.jpg" alt="Kheer">
+        <div class="card-content">
+          <h3>Kheer</h3>
+          <p>₹40 | ⭐4.4 | 40 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Kheer')">Add to Cart</button>
+        </div>
+      </div>      
+      <div class="card">
+        <img src="image/Jalebi.jpg" alt="Jalebi">
+        <div class="card-content">
+          <h3>Jalebi</h3>
+          <p>₹60 | ⭐4.4 | 20 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Jalebi')">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="image/ice1.jpg" alt="ice">
+        <div class="card-content">
+          <h3>Ice cream</h3>
+          <p>₹100 | ⭐4.6 | 20 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Ice cream')">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="image/kulfi.jpg" alt="kulfi">
+        <div class="card-content">
+          <h3>Kulfi</h3>
+          <p>₹50 | ⭐4.2 | 18 min delivery</p>
+          <div class="quantity">
+            <button onclick="decrease(this)">-</button>
+            <span class="qty">1</span>
+            <button onclick="increase(this)">+</button>
+          </div>
+          <button class="add-cart" onclick="addToCart('Kulfi')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="popup">
+    ✅ Item added to cart
+  </div>
+
+  <button class="category-btn" onclick="window.location.href='categories.html'">🍽️</button>
+
+  <script src="categories.js"></script>
+
+  <div class="scroll-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+</body>
+</html>

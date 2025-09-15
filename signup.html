@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignUp form</title>
+</head>
+<body>
+<style>
+body{
+  background: url(image/food\ signup\ bg.jpg);
+  background-size: cover;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.signup-container {
+  background: white;
+  background: rgba(255, 255, 255, 0.4); 
+  padding: 32px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px grey;
+  max-width: 450px;
+  width: 90%;
+}
+.signup-form h2{
+  text-align: center;
+  margin-bottom: 8px;
+  color: black;
+}
+.input-group{
+  margin-bottom: 1rem;
+}
+.input-group label{
+  display: block;
+  margin-bottom: 8px;
+  color: black;
+}
+.input-group input{
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button{
+  width: 100%;
+  padding: 12px;
+  background-color: #e63946;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+button:hover{
+  background-color: red;
+}
+.login-link{
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.login-link a{
+  color: #e63946;
+  text-decoration: none;
+}
+</style>
+  <div class="signup-container">
+    <form class="signup-form">
+      <h2>Create Foodie Account</h2>
+
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="input-group">
+        <label for="mobile number">Mobile Number</label>
+        <input type="number" id="number" placeholder="Enter your number" required>
+      </div>
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a password" required>
+      </div>
+      <div class="input-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" placeholder="Confirm password" required>
+      </div>
+      <button type="submit">Sign Up</button>
+      <p class="login-link">Already have an account? <a href="login.html">Login here</a></p>
+    </form>
+  </div>
+
+  <script>
+document.querySelector(".signup-form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+  let confirmPassword = document.getElementById("confirm-password").value;
+
+  if(password !== confirmPassword){
+    alert("Passwords do not match!");
+    return;
+  }
+
+  let user = {
+    name: name,
+    email: email,
+    password: password
+  };
+
+  localStorage.setItem("foodieUser", JSON.stringify(user));
+  alert("Signup successful! Please login.");
+  window.location.href = "login.html";
+});
+  </script>
+
+</body>
+</html>

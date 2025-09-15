@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: #f7f7f7;
+  text-align: center;
+  padding: 40px;
+}
+.payment-box{
+  max-width: 400px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px gray;
+}
+h2{
+  color: #ff3f6c; 
+  margin-bottom: 20px;
+}
+.qr img{
+  width: 200px;
+  margin: 20px;
+}
+.methods{
+  text-align: left;
+  margin-top: 15px;
+}
+.methods label{
+  display: block;
+  margin: 10px 0;
+  font-size: 16px;
+}
+button{
+  background: #ff3f6c;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  width: 100%;
+}
+</style>
+</head>
+<body>
+  <div class="payment-box">
+    <h2>Complete Your Payment</h2>
+    <div class="methods">
+      <label><input type="radio" name="pay" checked> UPI</label>
+      <label><input type="radio" name="pay"> Credit/Debit Card</label>
+      <label><input type="radio" name="pay"> Cash on Delivery</label>
+    </div>
+    <div class="qr">
+      <p>Scan the QR code to pay:</p>
+      <img src="image/Foodie _qrcode.png" alt="QR Code">
+    </div>
+    <button onclick="alert('✅ Payment Successful! Thank you.')">Confirm Payment</button>
+  </div>
+</body>
+</html>
